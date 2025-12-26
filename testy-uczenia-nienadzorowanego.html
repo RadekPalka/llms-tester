@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testowanie uczenia nienadzorowanego – klasteryzacja</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Notatki i praktyczne checklisty do testowania modeli ML/LLM – przygotowane na bazie materiałów z PDF." />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <strong>Ścieżka testera LLM (notatki + checklisty)</strong>
+        <span>wersja offline • 2025-12-26</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="">Start</a>
+<a href="intro-ai-ml.html" class="">AI/ML w pigułce</a>
+<a href="algorytmy-frameworki.html" class="">Algorytmy i frameworki</a>
+<a href="overfit-underfit.html" class="">Over/Underfitting</a>
+<a href="testowanie-funkcjonalne-llm.html" class="">Testy funkcjonalne (LLM)</a>
+<a href="responsible-ai.html" class="">Responsible AI</a>
+<a href="testy-uczenia-nienadzorowanego.html" class="active">Unsupervised</a>
+<a href="strategie-po-wdrozeniu.html" class="">Po wdrożeniu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Testowanie uczenia nienadzorowanego – klasteryzacja</h1>
+      <p class="muted">Krótkie, praktyczne strony HTML do nauki – z przykładami testów i checklistami.</p>
+    </section>
+
+    
+<div class="card">
+  <h2>Testowanie uczenia nienadzorowanego (na przykładzie klasteryzacji)</h2>
+  <p>W nienadzorowanym uczeniu nie masz „etykiet”, więc testy opierają się na stabilności struktur (klastrów) i metrykach jakości (np. silhouette).</p>
+</div>
+
+<div class="grid">
+  <div class="card span6">
+    <h3>Cross-validation w unsupervised</h3>
+    <ul>
+      <li>Losowo dzielisz dane na „trening” i „walidację”.</li>
+      <li>Trenujesz klasteryzację na treningu, potem stosujesz do walidacji.</li>
+      <li>Porównujesz, czy struktury klastrów są podobne (duże różnice → sygnał overfittingu).</li>
+    </ul>
+  </div>
+  <div class="card span6">
+    <h3>Analiza silhouette score</h3>
+    <ul>
+      <li>Silhouette mierzy, na ile obiekt pasuje do własnego klastra vs inne klastry.</li>
+      <li>Jeśli na treningu score bardzo wysoki, a na nowych danych mocno spada → możliwe przeuczenie.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Jak to się przydaje przy LLM?</h2>
+  <ul>
+    <li>W produktach z LLM często masz „poboczne ML”: segmentacja użytkowników, wykrywanie anomalii, klasteryzacja tematów.</li>
+    <li>Tester LLM bywa też testerem całego pipeline’u ML → warto znać te metody oceny, nawet jeśli nie trenujesz modeli.</li>
+  </ul>
+</div>
+
+
+    <footer>
+      <div>Źródła: slajdy/PDF wgrane przez Ciebie. Strony są streszczeniem + uzupełnieniem o praktykę testowania LLM.</div>
+      <div><small>Tip: wrzuć folder na GitHub Pages albo odpal lokalnie przez Live Server w VS Code.</small></div>
+    </footer>
+  </main>
+</body>
+</html>

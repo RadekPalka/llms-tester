@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI i Machine Learning – podstawy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Notatki i praktyczne checklisty do testowania modeli ML/LLM – przygotowane na bazie materiałów z PDF." />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <strong>Ścieżka testera LLM (notatki + checklisty)</strong>
+        <span>wersja offline • 2025-12-26</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="">Start</a>
+<a href="intro-ai-ml.html" class="active">AI/ML w pigułce</a>
+<a href="algorytmy-frameworki.html" class="">Algorytmy i frameworki</a>
+<a href="overfit-underfit.html" class="">Over/Underfitting</a>
+<a href="testowanie-funkcjonalne-llm.html" class="">Testy funkcjonalne (LLM)</a>
+<a href="responsible-ai.html" class="">Responsible AI</a>
+<a href="testy-uczenia-nienadzorowanego.html" class="">Unsupervised</a>
+<a href="strategie-po-wdrozeniu.html" class="">Po wdrożeniu</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>AI i Machine Learning – podstawy</h1>
+      <p class="muted">Krótkie, praktyczne strony HTML do nauki – z przykładami testów i checklistami.</p>
+    </section>
+
+    
+<div class="card">
+  <h2>AI vs ML vs Deep Learning</h2>
+  <p>AI to szeroka dziedzina budowania systemów wykonujących „inteligentne zadania” (np. rozumienie języka, rozpoznawanie wzorców). ML to podejście, w którym model uczy się z danych, zamiast być zaprogramowany regułami. Deep Learning to podzbiór ML oparty o sieci neuronowe. </p>
+  <div class="badges">
+    <span class="badge">AI = parasol</span>
+    <span class="badge">ML = uczenie z danych</span>
+    <span class="badge">DL = sieci neuronowe</span>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card span6">
+    <h3>Przykłady ML</h3>
+    <ul>
+      <li>Filtry spamu, klasyfikacja obrazów, NLP, rekomendacje, wykrywanie fraudów.</li>
+      <li>W przemyśle: predictive maintenance (przewidywanie awarii).</li>
+    </ul>
+    <p class="muted">To jest ważne, bo testowanie LLM to w praktyce testowanie systemu NLP w produkcie (z promptami, kontekstem i integracjami).</p>
+  </div>
+  <div class="card span6">
+    <h3>3 typy uczenia</h3>
+    <ul>
+      <li><b>Nadzorowane</b> – dane z etykietą (np. spam / nie spam).</li>
+      <li><b>Nienadzorowane</b> – bez etykiet (np. klasteryzacja klientów).</li>
+      <li><b>Ze wzmocnieniem</b> – agent uczy się przez nagrody/kary.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Co z tego wynika dla testera LLM?</h2>
+  <ul>
+    <li>LLM jest komponentem większego systemu (retrieval, narzędzia, pamięć, UI) → testuj <b>integracje</b>, nie tylko „goły model”.</li>
+    <li>Model bywa niedeterministyczny (temperatura) → potrzebujesz testów <b>powtarzalności</b> i kryteriów „akceptowalnej zmienności”.</li>
+    <li>Wynik jest językiem, nie liczbą → częściej oceniasz <b>jakość odpowiedzi</b> (rubryki, check-listy) niż „accuracy %”.</li>
+  </ul>
+</div>
+
+
+    <footer>
+      <div>Źródła: slajdy/PDF wgrane przez Ciebie. Strony są streszczeniem + uzupełnieniem o praktykę testowania LLM.</div>
+      <div><small>Tip: wrzuć folder na GitHub Pages albo odpal lokalnie przez Live Server w VS Code.</small></div>
+    </footer>
+  </main>
+</body>
+</html>
